@@ -110,6 +110,7 @@ export function calculatePersona(answers = {}) {
 
 export function saveCraftDNA(result) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+  window.dispatchEvent(new Event('craftdna:changed'));
 }
 
 export function getStoredCraftDNA() {
@@ -134,6 +135,7 @@ export function getStoredCraftDNA() {
 export function clearCraftDNA() {
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem(LEGACY_STORAGE_KEY);
+  window.dispatchEvent(new Event('craftdna:changed'));
 }
 
 export function isCraftDNAMatch(category, craftDNA) {

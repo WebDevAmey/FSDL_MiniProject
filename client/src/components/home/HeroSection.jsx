@@ -16,12 +16,27 @@ export default function HeroSection() {
   const line2 = ['Local', 'roots.'];
 
   useEffect(() => {
-    try {
-      const saved = getStoredCraftDNA();
-      if (saved?.persona) {
-        setPersonaName(saved.persona);
+    const syncCraftDNA = () => {
+      try {
+        const saved = getStoredCraftDNA();
+        if (saved?.persona) {
+          setPersonaName(saved.persona);
+        } else {
+          setPersonaName('');
+        }
+      } catch {
+        setPersonaName('');
       }
-    } catch {}
+    };
+
+    syncCraftDNA();
+    window.addEventListener('craftdna:changed', syncCraftDNA);
+    window.addEventListener('storage', syncCraftDNA);
+
+    return () => {
+      window.removeEventListener('craftdna:changed', syncCraftDNA);
+      window.removeEventListener('storage', syncCraftDNA);
+    };
   }, []);
 
   useEffect(() => {

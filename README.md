@@ -21,3 +21,6 @@ Artisan: aryan@kg.in  / pass1234
 Frontend: http://localhost:5173
 API:      http://localhost:5001/api
 Health:   http://localhost:5001/api/health
+
+## GitHub Mirror
+FSDL_MiniProject

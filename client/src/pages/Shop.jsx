@@ -44,11 +44,22 @@ export default function Shop() {
   }, [category, sort]);
 
   useEffect(() => {
-    try {
-      setDna(getStoredCraftDNA());
-    } catch {
-      setDna(null);
-    }
+    const syncCraftDNA = () => {
+      try {
+        setDna(getStoredCraftDNA());
+      } catch {
+        setDna(null);
+      }
+    };
+
+    syncCraftDNA();
+    window.addEventListener('craftdna:changed', syncCraftDNA);
+    window.addEventListener('storage', syncCraftDNA);
+
+    return () => {
+      window.removeEventListener('craftdna:changed', syncCraftDNA);
+      window.removeEventListener('storage', syncCraftDNA);
+    };
   }, []);
 
   return (

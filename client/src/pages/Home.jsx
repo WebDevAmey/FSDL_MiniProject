@@ -82,11 +82,22 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    try {
-      setDna(getStoredCraftDNA());
-    } catch {
-      setDna(null);
-    }
+    const syncCraftDNA = () => {
+      try {
+        setDna(getStoredCraftDNA());
+      } catch {
+        setDna(null);
+      }
+    };
+
+    syncCraftDNA();
+    window.addEventListener('craftdna:changed', syncCraftDNA);
+    window.addEventListener('storage', syncCraftDNA);
+
+    return () => {
+      window.removeEventListener('craftdna:changed', syncCraftDNA);
+      window.removeEventListener('storage', syncCraftDNA);
+    };
   }, [showQuiz]);
 
   const curatedProducts = products.filter(product => dna?.categories?.includes(product.category)).slice(0, 4);
